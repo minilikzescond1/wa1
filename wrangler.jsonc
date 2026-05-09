@@ -1,0 +1,61 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { SiteHeader } from "@/components/SiteHeader";
+import { SiteFooter } from "@/components/SiteFooter";
+import { MapPin, Phone, Mail, Clock } from "lucide-react";
+
+export const Route = createFileRoute("/contact")({
+  head: () => ({
+    meta: [
+      { title: "Visit Us — Habesha Kitchen" },
+      { name: "description", content: "Find Habesha Kitchen in Addis Ababa — hours, directions, and contact." },
+    ],
+  }),
+  component: ContactPage,
+});
+
+function ContactPage() {
+  return (
+    <div className="min-h-screen flex flex-col">
+      <SiteHeader />
+      <section className="mx-auto max-w-7xl px-6 py-16">
+        <span className="text-xs uppercase tracking-[0.25em] text-primary">Visit</span>
+        <h1 className="mt-3 text-5xl md:text-7xl text-balance">Come find us.</h1>
+        <p className="mt-4 text-muted-foreground max-w-xl">We're a short drive from Bole International Airport. Walk-ins welcome at the bar.</p>
+
+        <div className="mt-12 grid md:grid-cols-2 gap-10 items-start">
+          <div className="space-y-5">
+            <Info icon={MapPin} label="Address" value="Bole Road, near Edna Mall, Addis Ababa, Ethiopia" />
+            <Info icon={Phone} label="Phone" value="+251 911 234 567" />
+            <Info icon={Mail} label="Email" value="hello@habeshakitchen.et" />
+            <Info icon={Clock} label="Hours" value={["Tue – Thu  ·  11:30 – 22:30", "Fri – Sat  ·  11:30 – 23:30", "Sun  ·  12:00 – 22:00", "Monday closed"]} />
+          </div>
+          <div className="rounded-2xl overflow-hidden border border-border/60 shadow-soft aspect-[4/3]">
+            <iframe
+              title="Map"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=38.78%2C8.99%2C38.82%2C9.02&layer=mapnik&marker=9.005%2C38.80"
+              className="w-full h-full"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </section>
+      <SiteFooter />
+    </div>
+  );
+}
+
+function Info({ icon: Icon, label, value }: { icon: typeof MapPin; label: string; value: string | string[] }) {
+  return (
+    <div className="flex gap-4">
+      <div className="h-10 w-10 rounded-full bg-primary/10 grid place-items-center shrink-0">
+        <Icon className="h-5 w-5 text-primary" />
+      </div>
+      <div>
+        <div className="text-xs uppercase tracking-wider text-muted-foreground">{label}</div>
+        {Array.isArray(value)
+          ? value.map((v) => <div key={v} className="text-base">{v}</div>)
+          : <div className="text-base">{value}</div>}
+      </div>
+    </div>
+  );
+}
